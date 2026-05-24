@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Puzzle 💖</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+            font-family: 'Comic Sans MS', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg,
+                    #ffd6e7,
+                    #ffeaa7,
+                    #dff9fb);
+
+            position: relative;
+
+            padding: 15px;
+        }
+
+        /* FALLING HEARTS */
+
+        .heart {
+            position: absolute;
+
+            top: -20px;
+
+            color: red;
+
+            animation: fall linear infinite;
+
+            user-select: none;
+
+            z-index: 1;
+        }
+
+        @keyframes fall {
+
+            0% {
+                transform: translateY(-10vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+
+            background: rgba(255, 255, 255, 0.93);
+
+            border-radius: 30px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+
+            z-index: 2;
+        }
+
+        /* GIF */
+
+        .gif {
+            width: 110px;
+
+            margin-bottom: 25px;
+        }
+
+        /* SECOND REGION */
+
+        .target {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 45px;
+
+            flex-wrap: wrap;
+        }
+
+        .slot {
+            width: 110px;
+            height: 65px;
+
+            border: 3px dashed #ff9ff3;
+
+            border-radius: 18px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+
+            background: rgba(255, 255, 255, 0.7);
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+        /* SHADOW WORD */
+
+        .slot::before {
+            content: attr(data-word);
+
+            position: absolute;
+
+            font-size: 1.3rem;
+            font-weight: bold;
+
+            color: rgba(255, 105, 180, 0.18);
+        }
+
+        /* FILLED WORD */
+
+        .slot span {
+            position: relative;
+
+            z-index: 2;
+
+            color: #ff6b81;
+
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* THIRD REGION */
+
+        .words {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+        .word {
+            padding: 12px 20px;
+
+            background: linear-gradient(135deg,
+                    #ff9ff3,
+                    #feca57);
+
+            border-radius: 22px;
+
+            color: white;
+
+            font-size: 1rem;
+            font-weight: bold;
+
+            cursor: grab;
+
+            user-select: none;
+
+            box-shadow: 0 8px 18px rgba(255, 105, 180, 0.3);
+
+            position: relative;
+
+            transition: 0.2s;
+
+            touch-action: none;
+        }
+
+        .word:active {
+            transform: scale(1.1);
+        }
+
+        /* FINAL PAGE */
+
+        .final-box {
+            display: none;
+
+            animation: fadeIn 1s ease;
+        }
+
+        .final-photo {
+            width: 100%;
+            max-width: 320px;
+
+            border-radius: 25px;
+
+            border: 5px solid white;
+
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+        }
+
+        .final-text {
+            margin-top: 20px;
+
+            color: #ff6b81;
+
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        /* RESET HEART */
+
+        .reset-heart {
+            font-size: 3rem;
+
+            margin-top: 20px;
+
+            cursor: pointer;
+
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:600px) {
+
+            .container {
+                padding: 18px;
+            }
+
+            .gif {
+                width: 80px;
+            }
+
+            .slot {
+                width: 85px;
+                height: 50px;
+            }
+
+            .slot::before,
+            .slot span {
+                font-size: 0.95rem;
+            }
+
+            .word {
+                font-size: 0.85rem;
+
+                padding: 10px 15px;
+            }
+
+            .final-text {
+                font-size: 1.2rem;
+            }
+
+            .reset-heart {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEARTS -->
+
+    <script>
+
+        for (let i = 0; i < 40; i++) {
+
+            const heart = document.createElement("div");
+
+            heart.classList.add("heart");
+
+            heart.innerHTML = "❤️";
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                Math.random() * 18 + 10 + "px";
+
+            heart.style.animationDuration =
+                Math.random() * 5 + 5 + "s";
+
+            heart.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            document.body.appendChild(heart);
+        }
+
+    </script>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- GAME -->
+
+        <div id="gamePage">
+
+            <!-- GIF -->
+            <img src="gif.gif" class="gif" alt="Cute Gif">
+
+            <!-- SECOND REGION -->
+
+            <div class="target">
+
+                <div class="slot" data-word="I"></div>
+
+                <div class="slot" data-word="LOVE"></div>
+
+                <div class="slot" data-word="YOU"></div>
+
+            </div>
+
+            <!-- THIRD REGION -->
+
+            <div class="words">
+
+                <div class="word">
+                    LOVE
+                </div>
+
+                <div class="word">
+                    YOU
+                </div>
+
+                <div class="word">
+                    I
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FINAL PAGE -->
+
+        <div class="final-box" id="finalPage">
+
+            <img src="3.jpg" class="final-photo" alt="Love Photo">
+
+            <div class="final-text">
+                💖 ယွန်းကိုအချစ်ဆုံး 💖
+            </div>
+
+            <div class="reset-heart" onclick="resetGame()">
+                ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const words =
+            document.querySelectorAll(".word");
+
+        const slots =
+            document.querySelectorAll(".slot");
+
+        let correctCount = 0;
+
+        /* DESKTOP SUPPORT */
+
+        let draggedWord = null;
+
+        words.forEach(word => {
+
+            word.setAttribute("draggable", true);
+
+            word.addEventListener("dragstart", () => {
+
+                draggedWord = word;
+            });
+
+        });
+
+        slots.forEach(slot => {
+
+            slot.addEventListener("dragover", e => {
+
+                e.preventDefault();
+            });
+
+            slot.addEventListener("drop", () => {
+
+                checkAnswer(slot);
+            });
+
+        });
+
+        /* PHONE SUPPORT */
+
+        words.forEach(word => {
+
+            word.addEventListener("touchstart", () => {
+
+                draggedWord = word;
+            });
+
+        });
+
+        slots.forEach(slot => {
+
+            slot.addEventListener("touchend", () => {
+
+                checkAnswer(slot);
+            });
+
+        });
+
+        /* CHECK ANSWER */
+
+        function checkAnswer(slot) {
+
+            if (!draggedWord) return;
+
+            const wordText =
+                draggedWord.innerText.trim();
+
+            const slotWord =
+                slot.dataset.word;
+
+            if (
+                wordText === slotWord &&
+                slot.innerHTML === ""
+            ) {
+
+                /* FILL SLOT */
+
+                slot.innerHTML =
+                    `<span>${wordText}</span>`;
+
+                slot.style.border =
+                    "3px solid #ff6b81";
+
+                slot.style.background =
+                    "#fff0f6";
+
+                /* REMOVE WORD */
+
+                draggedWord.remove();
+
+                correctCount++;
+
+                /* FINISH */
+
+                if (correctCount === 3) {
+
+                    setTimeout(() => {
+
+                        document.getElementById(
+                            "gamePage"
+                        ).style.display = "none";
+
+                        document.getElementById(
+                            "finalPage"
+                        ).style.display = "block";
+
+                    }, 700);
+                }
+            }
+
+            draggedWord = null;
+        }
+
+        /* RESET */
+
+        function resetGame() {
+
+            location.reload();
+        }
+
+    </script>
+
+</body>
+
+</html>
